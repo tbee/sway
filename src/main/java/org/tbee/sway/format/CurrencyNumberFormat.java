@@ -10,11 +10,11 @@ public class CurrencyNumberFormat extends BigDecimalNumberFormat {
     protected final NumberFormat lenientNumberFormat;
 
     CurrencyNumberFormat() {
-        this(NumberFormat.getCurrencyInstance(), NumberFormat.getNumberInstance());
+        this(NumberFormats.configure(NumberFormat.getCurrencyInstance()), NumberFormats.configure(NumberFormat.getNumberInstance()));
     }
 
     CurrencyNumberFormat(Locale locale) {
-        this(NumberFormat.getCurrencyInstance(locale), NumberFormat.getNumberInstance(locale));
+        this(NumberFormats.configure(NumberFormat.getCurrencyInstance(locale)), NumberFormats.configure(NumberFormat.getNumberInstance(locale)));
     }
 
     CurrencyNumberFormat(NumberFormat numberFormat, NumberFormat lenientNumberFormat) {

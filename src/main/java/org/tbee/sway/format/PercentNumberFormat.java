@@ -6,11 +6,11 @@ import java.util.Locale;
 public class PercentNumberFormat extends BigDecimalNumberFormat {
 
     public PercentNumberFormat() {
-        this(NumberFormat.getPercentInstance());
+        this(NumberFormats.configure(NumberFormat.getPercentInstance()));
     }
 
     public PercentNumberFormat(Locale locale) {
-        this(NumberFormat.getPercentInstance(locale));
+        this(NumberFormats.configure(NumberFormat.getPercentInstance(locale)));
     }
 
     PercentNumberFormat(NumberFormat numberFormat) {

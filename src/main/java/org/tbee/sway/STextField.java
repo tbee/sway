@@ -6,6 +6,7 @@ import org.tbee.sway.binding.ExceptionHandler;
 import org.tbee.sway.format.CurrencyNumberFormat;
 import org.tbee.sway.format.Format;
 import org.tbee.sway.format.JavaFormat;
+import org.tbee.sway.format.NumberFormats;
 import org.tbee.sway.format.PercentNumberFormat;
 import org.tbee.sway.format.StringFormat;
 import org.tbee.sway.mixin.BindToMixin;
@@ -462,7 +463,7 @@ public class STextField<T> extends javax.swing.JTextField implements
         return STextField.of(PercentNumberFormat.of().minimumFractionDigits(minimumFractionDigits));
     }
     static public STextField<BigDecimal> ofPercent(Locale locale) {
-        return new STextField<>(new JavaFormat<>(NumberFormat.getPercentInstance(locale), ("" + Double.MIN_VALUE).length(), HAlign.TRAILING));
+        return new STextField<>(new JavaFormat<>(NumberFormats.configure(NumberFormat.getPercentInstance(locale)), ("" + Double.MIN_VALUE).length(), HAlign.TRAILING));
     }
     static public STextField<BigDecimal> ofCurrency(Locale locale) {
         return STextField.of(CurrencyNumberFormat.of(locale));

@@ -14,7 +14,7 @@ public class BigDecimalNumberFormat implements Format<BigDecimal> {
     protected final NumberFormat numberFormat;
 
     public BigDecimalNumberFormat() {
-        this(NumberFormat.getInstance());
+        this(NumberFormats.configure(NumberFormat.getInstance()));
     }
 
     BigDecimalNumberFormat(NumberFormat numberFormat) {
@@ -44,8 +44,9 @@ public class BigDecimalNumberFormat implements Format<BigDecimal> {
     protected @NonNull BigDecimal parse(String string, NumberFormat... numberFormats) {
         for (NumberFormat numberFormat : numberFormats) {
             try {
-                ((DecimalFormat) numberFormat).setParseBigDecimal(true);
-                BigDecimal bigDecimal = string.isBlank() ? null : (BigDecimal) numberFormat.parse(string);
+                NumberFormat parseFormat = NumberFormats.newParseInstance(numberFormat);
+                ((DecimalFormat) parseFormat).setParseBigDecimal(true);
+                BigDecimal bigDecimal = string.isBlank() ? null : (BigDecimal) parseFormat.parse(string);
                 int minimumFractionDigits = determineMinimumFractionDigits();
                 int maximumFractionDigits = determineMaximumFractionDigits();
                 if (bigDecimal.scale() < minimumFractionDigits) {
